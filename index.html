@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tone Bass Pro Studio - Digital Audio Platform</title>
-    
-    <!-- Configurações PWA / Mobile Home Screen Icons -->
+
+    <!-- PWA / Mobile Home Screen Icons -->
     <link rel="icon" type="image/jpeg" href="1000375071.jpg">
     <link rel="apple-touch-icon" href="1000375071.jpg">
     <meta name="theme-color" content="#0a0b0e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ToneBassPro">
-    
-    <!-- Web App Manifest Incorporado (Inline Data URI) -->
+
+    <!-- Web App Manifest Incorporado -->
     <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Tone%20Bass%20Pro%20Studio%22%2C%22short_name%22%3A%22ToneBassPro%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2308090c%22%2C%22theme_color%22%3A%22%230a0b0e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%221000375071.jpg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
 
     <!-- Tailwind CSS -->
@@ -57,7 +57,6 @@
             overflow-x: hidden;
         }
 
-        /* Metallic & Rack Panel Effects */
         .rack-panel {
             background: linear-gradient(180deg, #1c2029 0%, #111319 100%);
             border: 1px solid #2a303d;
@@ -76,7 +75,6 @@
             box-shadow: 0 12px 24px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.1);
         }
 
-        /* Hardware Knobs */
         .knob-wrapper {
             display: inline-flex;
             flex-direction: column;
@@ -111,17 +109,11 @@
             box-shadow: 0 0 6px rgba(234, 179, 8, 0.9);
         }
 
-        .knob-cyan::after {
-            background-color: #06b6d4;
-            box-shadow: 0 0 6px rgba(6, 182, 212, 0.9);
-        }
-
         .knob-silver::after {
             background-color: #f3f4f6;
             box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
         }
 
-        /* LED Indicator Lights */
         .led-indicator {
             width: 10px;
             height: 10px;
@@ -130,38 +122,23 @@
             border: 1px solid #000;
             transition: all 0.2s ease;
         }
-        .led-indicator.active-amber {
-            background-color: #ffaa00;
-            box-shadow: 0 0 10px #ffaa00, inset 0 -1px 3px rgba(0,0,0,0.5);
-        }
-        .led-indicator.active-cyan {
-            background-color: #00f0ff;
-            box-shadow: 0 0 10px #00f0ff, inset 0 -1px 3px rgba(0,0,0,0.5);
-        }
-        .led-indicator.active-red {
-            background-color: #ff2222;
-            box-shadow: 0 0 12px #ff2222, inset 0 -1px 3px rgba(0,0,0,0.5);
-        }
-        .led-indicator.active-green {
-            background-color: #10b981;
-            box-shadow: 0 0 10px #10b981, inset 0 -1px 3px rgba(0,0,0,0.5);
-        }
+        .led-indicator.active-amber { background-color: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
+        .led-indicator.active-cyan { background-color: #00f0ff; box-shadow: 0 0 10px #00f0ff; }
+        .led-indicator.active-red { background-color: #ff2222; box-shadow: 0 0 12px #ff2222; }
+        .led-indicator.active-green { background-color: #10b981; box-shadow: 0 0 10px #10b981; }
 
-        /* Precision Meter Needle */
         .vu-needle {
             position: absolute;
             bottom: 4px;
             left: 50%;
             width: 2px;
-            height: 58px;
+            height: 62px;
             background: #dc2626;
             transform-origin: bottom center;
             transform: rotate(-45deg);
             transition: transform 0.06s ease-out;
-            box-shadow: 0 0 3px rgba(0,0,0,0.6);
         }
 
-        /* Hardware Stomp Switch */
         .stomp-switch {
             width: 42px;
             height: 42px;
@@ -170,14 +147,10 @@
             border: 3px solid #030712;
             box-shadow: 0 6px 12px rgba(0,0,0,0.8), inset 0 2px 3px rgba(255,255,255,0.7);
             cursor: pointer;
-            transition: transform 0.05s, box-shadow 0.05s;
+            transition: transform 0.05s;
         }
-        .stomp-switch:active {
-            transform: scale(0.92);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.9);
-        }
+        .stomp-switch:active { transform: scale(0.92); }
 
-        /* Custom EQ Fader Tracks */
         .eq-fader-track {
             position: relative;
             width: 8px;
@@ -185,7 +158,7 @@
             background: #090b0e;
             border-radius: 4px;
             border: 1px solid #1f242e;
-            box-shadow: inset 0 0 6px #000;
+            touch-action: none;
         }
 
         .eq-fader-thumb {
@@ -196,9 +169,7 @@
             background: linear-gradient(180deg, #4b5563 0%, #111827 100%);
             border: 1px solid #6b7280;
             border-radius: 3px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.3);
-            cursor: pointer;
-            touch-action: none;
+            pointer-events: none;
         }
         .eq-fader-thumb::after {
             content: '';
@@ -209,119 +180,130 @@
             height: 2px;
             background-color: #06b6d4;
             transform: translateY(-50%);
-            box-shadow: 0 0 4px #06b6d4;
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #08090c; }
         ::-webkit-scrollbar-thumb { background: #1e232d; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #2e3545; }
     </style>
 </head>
 
 <body class="min-h-screen flex flex-col font-sans antialiased text-slate-200">
 
     <!-- Top Navigation Header -->
-    <header class="w-full bg-brand-dark/95 border-b border-brand-border backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-4">
+    <header class="w-full bg-brand-dark/95 border-b border-brand-border backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-yellow-600 to-amber-400 flex items-center justify-center shadow-lg shadow-yellow-500/20 text-black">
                 <i class="fa-solid fa-guitar text-xl"></i>
             </div>
             <div>
-                <h1 class="text-xl font-black font-orbitron tracking-wider text-white flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-black font-orbitron tracking-wider text-white flex items-center gap-2">
                     TONE BASS <span class="text-xs px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/30">PRO STUDIO</span>
                 </h1>
-                <p class="text-[11px] text-slate-400 font-medium">Modelador de Baixo, DSP Engine & Plataforma de Produção</p>
+                <p class="text-[11px] text-slate-400 font-medium">DSP Engine • Filtro de Som • Auto Nível</p>
             </div>
         </div>
 
-        <!-- Master Live Monitor, Input/Output & Settings Toggle -->
-        <div class="flex items-center gap-3 md:gap-6">
-            <!-- Low Latency Live Monitor Switch -->
-            <button id="btn-live-monitor" class="px-4 py-2 rounded-lg font-orbitron font-bold text-xs tracking-wider flex items-center gap-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all shadow-md active:scale-95">
+        <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+            <!-- Auto Nível -->
+            <button id="btn-auto-level" class="px-3 py-2 rounded-lg font-orbitron font-bold text-[11px] tracking-wider flex items-center gap-2 bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 transition active:scale-95">
+                <span id="led-auto-level" class="led-indicator active-green"></span>
+                <span>AUTO NÍVEL: ON</span>
+            </button>
+
+            <!-- Monitoramento ao Vivo -->
+            <button id="btn-live-monitor" class="px-4 py-2 rounded-lg font-orbitron font-bold text-xs tracking-wider flex items-center gap-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                 <span id="led-live-monitor" class="led-indicator"></span>
                 <span id="txt-live-monitor">MONITORAMENTO AO VIVO</span>
             </button>
 
-            <!-- Master Gain Sliders -->
-            <div class="hidden lg:flex items-center gap-4 bg-brand-panel/80 px-4 py-1.5 rounded-lg border border-brand-border">
-                <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold text-slate-400 font-mono">INPUT</span>
+            <!-- Controle Total de Volume -->
+            <div class="flex items-center gap-3 bg-brand-panel/90 px-3.5 py-1.5 rounded-lg border border-brand-border">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold text-slate-400 font-mono">IN</span>
                     <input type="range" id="master-input-gain" min="0" max="2" step="0.01" value="1" class="w-16 accent-yellow-500 cursor-pointer">
+                    <span id="txt-input-gain" class="text-[10px] font-mono text-yellow-400 w-9 text-right">100%</span>
                 </div>
                 <div class="h-4 w-px bg-slate-700"></div>
-                <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold text-slate-400 font-mono">MASTER</span>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold text-slate-400 font-mono">OUT</span>
                     <input type="range" id="master-output-gain" min="0" max="2" step="0.01" value="1" class="w-16 accent-cyan-500 cursor-pointer">
+                    <span id="txt-output-gain" class="text-[10px] font-mono text-cyan-400 w-9 text-right">100%</span>
                 </div>
             </div>
 
-            <!-- Settings Button -->
-            <button id="btn-open-settings" class="p-2.5 rounded-lg bg-brand-panel border border-brand-border hover:bg-slate-800 text-slate-300 transition">
-                <i class="fa-solid fa-sliders text-sm"></i>
+            <button id="btn-open-settings" title="Resetar / Configurações" class="p-2.5 rounded-lg bg-brand-panel border border-brand-border hover:bg-slate-800 text-slate-300 transition">
+                <i class="fa-solid fa-rotate-left text-sm"></i>
             </button>
         </div>
     </header>
 
     <!-- Main Studio Dashboard Container -->
-    <div class="flex-1 max-w-[1600px] w-full mx-auto p-3 lg:p-6 flex flex-col gap-6">
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 lg:p-6 flex flex-col gap-6">
 
-        <!-- RACK SECTION 1: SANSAMP BASS DRIVER DI & VU ANALYZER & TUNER -->
-        <section class="rack-panel p-4 lg:p-6 rounded-2xl relative">
+        <!-- SECTION 1: VU ANALYZER + SOUND FILTER + SANSAMP -->
+        <section class="rack-panel p-4 lg:p-6 rounded-2xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                <!-- Analog VU Meter & Bass Chromatic Tuner -->
-                <div class="lg:col-span-4 bg-black/60 p-4 rounded-xl border border-brand-border flex flex-col justify-between items-center relative overflow-hidden">
-                    <div class="w-full flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
-                        <span class="text-xs font-bold text-yellow-500 font-orbitron tracking-widest"><i class="fa-solid fa-gauge-high mr-1"></i> ANALISADOR VU & CLIP</span>
-                        <div id="clip-indicator" class="flex items-center gap-1">
-                            <span class="text-[9px] font-bold text-red-500">CLIP</span>
-                            <span id="led-clip" class="led-indicator"></span>
+                <!-- Analog VU + Sound Filter -->
+                <div class="lg:col-span-4 bg-black/60 p-4 rounded-xl border border-brand-border flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="w-full flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                            <span class="text-xs font-bold text-yellow-500 font-orbitron tracking-widest">
+                                <i class="fa-solid fa-gauge-high mr-1"></i> ANALISADOR VU & CLIP
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="auto-level-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">AGC 0dB</span>
+                                <span class="text-[9px] font-bold text-red-500">CLIP</span>
+                                <span id="led-clip" class="led-indicator"></span>
+                            </div>
+                        </div>
+
+                        <div class="relative mx-auto w-56 h-28 bg-amber-100/90 border-2 border-amber-900/60 rounded-t-full overflow-hidden flex justify-center items-end shadow-inner">
+                            <div class="absolute top-3 w-full px-5 flex justify-between text-[9px] font-extrabold text-amber-950 font-mono">
+                                <span>-20</span><span>-10</span><span>-5</span><span>0</span><span class="text-red-700">+3dB</span>
+                            </div>
+                            <div class="absolute bottom-2 text-[8px] font-black text-amber-900 font-orbitron tracking-widest">TONE BASS PRO ANALYZER</div>
+                            <div id="vu-needle" class="vu-needle"></div>
                         </div>
                     </div>
 
-                    <!-- Vintage VU Dial -->
-                    <div class="relative w-52 h-28 bg-amber-100/90 border-2 border-amber-900/60 rounded-t-full overflow-hidden flex justify-center items-end shadow-inner my-1">
-                        <div class="absolute top-3 w-full px-5 flex justify-between text-[9px] font-extrabold text-amber-950 font-mono">
-                            <span>-20</span>
-                            <span>-10</span>
-                            <span>-5</span>
-                            <span>0</span>
-                            <span class="text-red-700">+3dB</span>
+                    <!-- Filtro de Som (HPF / LPF) -->
+                    <div class="bg-slate-950/90 p-3.5 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold font-orbitron text-cyan-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-filter"></i> FILTRO DE SOM
+                            </span>
+                            <button id="btn-filter-sound-toggle" class="px-2.5 py-1 rounded text-[10px] font-orbitron font-bold bg-cyan-600 text-black">
+                                ATIVO
+                            </button>
                         </div>
-                        <div class="absolute bottom-2 text-[8px] font-black text-amber-900 font-orbitron tracking-widest">TONE BASS PRO ANALYZER</div>
-                        <div id="vu-needle" class="vu-needle"></div>
-                    </div>
-
-                    <!-- Chromatic Bass Tuner -->
-                    <div class="w-full bg-slate-950/90 p-3 rounded-lg border border-slate-800 flex items-center justify-between px-4 mt-2">
-                        <div>
-                            <span class="text-[9px] text-slate-500 block font-bold font-mono">AFINADOR</span>
-                            <span id="tuner-note" class="text-2xl font-black font-orbitron text-yellow-500">--</span>
-                        </div>
-                        <div id="tuner-tuning-bar" class="flex items-center gap-1">
-                            <span id="tune-flat" class="w-2 h-4 rounded bg-slate-800"></span>
-                            <span id="tune-perfect" class="w-3 h-6 rounded bg-emerald-500 opacity-20"></span>
-                            <span id="tune-sharp" class="w-2 h-4 rounded bg-slate-800"></span>
-                        </div>
-                        <div class="text-right">
-                            <span id="tuner-freq" class="text-xs font-bold text-slate-300 font-mono block">0.0 Hz</span>
-                            <span id="tuner-cents" class="text-[10px] text-slate-500 font-mono">0 cents</span>
+                        <div class="grid grid-cols-2 gap-3 text-[10px] font-mono">
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1">
+                                    <span>HPF (Sub)</span>
+                                    <span id="txt-hpf" class="text-cyan-300">35 Hz</span>
+                                </div>
+                                <input type="range" id="hpf-freq" min="20" max="180" step="1" value="35" class="w-full accent-cyan-500">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1">
+                                    <span>LPF (Hiss)</span>
+                                    <span id="txt-lpf" class="text-cyan-300">8500 Hz</span>
+                                </div>
+                                <input type="range" id="lpf-freq" min="1500" max="18000" step="50" value="8500" class="w-full accent-cyan-500">
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SANSAMP BASS DRIVER DI MODEL -->
-                <div class="lg:col-span-8 sansamp-metal p-5 rounded-xl flex flex-col justify-between relative">
-                    <div class="flex justify-between items-center border-b border-yellow-600/30 pb-3 mb-3">
-                        <div>
-                            <h2 class="text-lg lg:text-xl font-black font-orbitron text-yellow-500 tracking-wider">
-                                SANSAMP BASS DRIVER DI <span class="text-xs text-slate-400 font-normal font-sans">(Modelo Analógico de Tubo)</span>
-                            </h2>
-                        </div>
+                <!-- SANSAMP BASS DRIVER DI -->
+                <div class="lg:col-span-8 sansamp-metal p-5 rounded-xl flex flex-col justify-between">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-yellow-600/30 pb-3 mb-3">
+                        <h2 class="text-lg lg:text-xl font-black font-orbitron text-yellow-500 tracking-wider">
+                            SANSAMP BASS DRIVER DI <span class="text-xs text-slate-400 font-normal font-sans">(Modelo Analógico de Tubo)</span>
+                        </h2>
                         <div class="flex items-center gap-4">
-                            <!-- Mid Shift Switch -->
                             <button id="btn-mid-shift" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-yellow-600/40 text-[10px] font-bold font-mono text-yellow-500 transition">
                                 MID SHIFT: <span id="txt-mid-shift">500 Hz</span>
                             </button>
@@ -332,235 +314,171 @@
                         </div>
                     </div>
 
-                    <!-- SansAmp Controls Grid -->
                     <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 text-center my-2">
-                        <!-- DRIVE -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">DRIVE</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-drive" data-param="drive" data-min="0" data-max="100" data-val="45"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-drive" data-param="drive" data-min="0" data-max="100" data-val="45"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-drive">45%</span>
                         </div>
-
-                        <!-- PRESENCE -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">PRESENCE</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-presence" data-param="presence" data-min="0" data-max="100" data-val="55"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-presence" data-param="presence" data-min="0" data-max="100" data-val="55"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-presence">55%</span>
                         </div>
-
-                        <!-- BLEND -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">BLEND</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-blend" data-param="blend" data-min="0" data-max="100" data-val="85"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-blend" data-param="blend" data-min="0" data-max="100" data-val="85"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-blend">85%</span>
                         </div>
-
-                        <!-- BASS -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">BASS</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-bass" data-param="bass" data-min="-12" data-max="12" data-val="3"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-bass" data-param="bass" data-min="-12" data-max="12" data-val="3"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-bass">+3 dB</span>
                         </div>
-
-                        <!-- TREBLE -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">TREBLE</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-treble" data-param="treble" data-min="-12" data-max="12" data-val="2"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-treble" data-param="treble" data-min="-12" data-max="12" data-val="2"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-treble">+2 dB</span>
                         </div>
-
-                        <!-- LEVEL -->
                         <div class="flex flex-col items-center">
                             <label class="text-[11px] font-bold text-slate-300 mb-1.5 font-orbitron">LEVEL</label>
-                            <div class="knob-wrapper">
-                                <div class="knob" id="knob-level" data-param="level" data-min="0" data-max="100" data-val="70"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob" id="knob-level" data-param="level" data-min="0" data-max="100" data-val="70"></div></div>
                             <span class="text-[10px] text-yellow-500 font-mono mt-1.5" id="val-level">70%</span>
                         </div>
                     </div>
 
-                    <!-- Foot Switch Bypass -->
                     <div class="flex justify-center items-center gap-3 mt-3 pt-2 border-t border-slate-800">
                         <button id="switch-sansamp" class="stomp-switch"></button>
                         <span class="text-[10px] font-bold tracking-widest text-slate-400 font-orbitron">PREAMP BYPASS / ENGAGE</span>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- RACK SECTION 2: 10-BAND GRAPHIC EQ & FREQUENCY SPECTRUM CANVAS -->
-        <section class="rack-panel p-4 lg:p-6 rounded-2xl relative">
+        <!-- SECTION 2: 10-BAND EQ -->
+        <section class="rack-panel p-4 lg:p-6 rounded-2xl">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 border-b border-slate-800 pb-3">
                 <div class="flex items-center gap-3">
                     <span id="led-eq" class="led-indicator active-cyan"></span>
                     <div>
                         <h2 class="text-base font-black font-orbitron text-white tracking-wider">10-BAND BASS SPECTRUM EQUALIZER</h2>
-                        <p class="text-xs text-slate-400">Modelador de Frequências de Precisão & Analisador em Tempo Real</p>
+                        <p class="text-xs text-slate-400">Modelador de Frequências & Resposta DSP em Tempo Real</p>
                     </div>
                 </div>
-
-                <!-- Presets & Controls -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[10px] font-bold text-slate-400 font-orbitron mr-1">PRESETS DE FÁBRICA:</span>
-                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700 transition" data-preset="flat">Flat</button>
-                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700 transition" data-preset="slap">Slap Precision</button>
-                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700 transition" data-preset="vintage">Vintage Tube</button>
-                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700 transition" data-preset="modern">Modern Metal</button>
-                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700 transition" data-preset="sub">Sub Bass</button>
-
-                    <button id="btn-eq-toggle" class="ml-2 px-3 py-1 rounded bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron transition">
-                        EQ LIGADO
-                    </button>
+                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700" data-preset="flat">Flat</button>
+                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700" data-preset="slap">Slap Precision</button>
+                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700" data-preset="vintage">Vintage Tube</button>
+                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700" data-preset="modern">Modern Metal</button>
+                    <button class="eq-preset-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-slate-300 text-xs font-semibold border border-slate-700" data-preset="sub">Sub Bass</button>
+                    <button id="btn-eq-toggle" class="ml-2 px-3 py-1 rounded bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron">EQ LIGADO</button>
                 </div>
             </div>
 
-            <!-- Spectrum Visualizer & Faders Grid Split -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Live Frequency Canvas -->
                 <div class="lg:col-span-4 bg-slate-950 p-2 rounded-xl border border-slate-800 h-full flex flex-col justify-between">
                     <span class="text-[10px] font-bold font-mono text-cyan-400 mb-1 block px-2">CURVA DE RESPOSTA DSP</span>
                     <canvas id="eq-canvas" class="w-full h-36 rounded bg-slate-900/60"></canvas>
                 </div>
-
-                <!-- 10 Faders -->
-                <div id="eq-faders-container" class="lg:col-span-8 grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-3 justify-items-center py-3 px-2 bg-black/40 rounded-xl border border-slate-800/80">
-                    <!-- Faders generated via JS -->
-                </div>
+                <div id="eq-faders-container" class="lg:col-span-8 grid grid-cols-5 sm:grid-cols-10 gap-2 sm:gap-3 justify-items-center py-3 px-2 bg-black/40 rounded-xl border border-slate-800/80"></div>
             </div>
         </section>
 
-        <!-- RACK SECTION 3: MODULAR PEDALBOARD (Compressor, Auto-Wah, Chorus, Octaver, IR Cab Sim) -->
+        <!-- SECTION 3: MODULAR PEDALBOARD -->
         <section class="bg-slate-950 p-4 lg:p-6 rounded-2xl border border-brand-border">
             <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-2">
-                <h2 class="text-base font-black font-orbitron text-yellow-500 tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-cubes text-sm"></i> STACK DE PEDAIS DE EFEITO MODULARES
+                <h2 class="text-base font-black font-orbitron text-yellow-500 tracking-wider">
+                    <i class="fa-solid fa-cubes text-sm mr-1"></i> STACK DE PEDAIS DE EFEITO MODULARES
                 </h2>
-                <span class="text-xs text-slate-400 font-mono">Processadores Dinâmicos & Simulador de Gabinete IR</span>
+                <span class="text-xs text-slate-400 font-mono">Dinâmica • Modulação • Sub • IR Cab</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-
-                <!-- PEDAL 1: OPTO COMPRESSOR -->
-                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center relative border-t-4 border-blue-500">
+                <!-- Compressor -->
+                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center border-t-4 border-blue-500">
                     <div class="flex justify-between items-center w-full mb-2">
                         <span class="text-[11px] font-black font-orbitron text-blue-400">OPTO COMPRESSOR</span>
                         <span id="led-comp" class="led-indicator"></span>
                     </div>
-
                     <div class="grid grid-cols-2 gap-2 my-2 w-full">
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">SUSTAIN</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-comp-sustain" data-param="comp-sustain" data-min="1" data-max="20" data-val="6"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-comp-sustain" data-param="comp-sustain" data-min="1" data-max="20" data-val="6"></div></div>
                         </div>
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">ATTACK</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-comp-attack" data-param="comp-attack" data-min="1" data-max="100" data-val="25"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-comp-attack" data-param="comp-attack" data-min="1" data-max="100" data-val="25"></div></div>
                         </div>
                     </div>
-
                     <button id="switch-comp" class="stomp-switch mt-2"></button>
                 </div>
 
-                <!-- PEDAL 2: AUTO-WAH / ENVELOPE FILTER -->
-                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center relative border-t-4 border-emerald-500">
+                <!-- Auto-Wah -->
+                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center border-t-4 border-emerald-500">
                     <div class="flex justify-between items-center w-full mb-2">
                         <span class="text-[11px] font-black font-orbitron text-emerald-400">AUTO-WAH FILTER</span>
                         <span id="led-filter" class="led-indicator"></span>
                     </div>
-
                     <div class="grid grid-cols-2 gap-2 my-2 w-full">
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">SENSE</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-filter-sense" data-param="filter-sense" data-min="200" data-max="2000" data-val="800"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-filter-sense" data-param="filter-sense" data-min="200" data-max="2000" data-val="800"></div></div>
                         </div>
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">RESO</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-filter-reso" data-param="filter-reso" data-min="1" data-max="15" data-val="6"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-filter-reso" data-param="filter-reso" data-min="1" data-max="15" data-val="6"></div></div>
                         </div>
                     </div>
-
                     <button id="switch-filter" class="stomp-switch mt-2"></button>
                 </div>
 
-                <!-- PEDAL 3: STEREO BASS CHORUS -->
-                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center relative border-t-4 border-purple-500">
+                <!-- Chorus -->
+                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center border-t-4 border-purple-500">
                     <div class="flex justify-between items-center w-full mb-2">
                         <span class="text-[11px] font-black font-orbitron text-purple-400">STEREO CHORUS</span>
                         <span id="led-chorus" class="led-indicator"></span>
                     </div>
-
                     <div class="grid grid-cols-2 gap-2 my-2 w-full">
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">RATE</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-chorus-rate" data-param="chorus-rate" data-min="0.1" data-max="5" data-val="1.2"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-chorus-rate" data-param="chorus-rate" data-min="0.1" data-max="5" data-val="1.2"></div></div>
                         </div>
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">DEPTH</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-chorus-depth" data-param="chorus-depth" data-min="0" data-max="100" data-val="50"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-chorus-depth" data-param="chorus-depth" data-min="0" data-max="100" data-val="50"></div></div>
                         </div>
                     </div>
-
                     <button id="switch-chorus" class="stomp-switch mt-2"></button>
                 </div>
 
-                <!-- PEDAL 4: OCTAVER SUB-HARMONIC -->
-                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center relative border-t-4 border-amber-500">
+                <!-- Sub Octaver -->
+                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center border-t-4 border-amber-500">
                     <div class="flex justify-between items-center w-full mb-2">
                         <span class="text-[11px] font-black font-orbitron text-amber-400">SUB OCTAVER</span>
                         <span id="led-octave" class="led-indicator"></span>
                     </div>
-
                     <div class="grid grid-cols-2 gap-2 my-2 w-full">
                         <div class="flex flex-col items-center">
-                            <span class="text-[9px] text-slate-400 font-bold">OCT -1</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-octave-sub" data-param="octave-sub" data-min="0" data-max="100" data-val="40"></div>
-                            </div>
+                            <span class="text-[9px] text-slate-400 font-bold">SUB -1</span>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-octave-sub" data-param="octave-sub" data-min="0" data-max="100" data-val="45"></div></div>
                         </div>
                         <div class="flex flex-col items-center">
                             <span class="text-[9px] text-slate-400 font-bold">DRY MIX</span>
-                            <div class="knob-wrapper">
-                                <div class="knob knob-silver" id="knob-octave-dry" data-param="octave-dry" data-min="0" data-max="100" data-val="80"></div>
-                            </div>
+                            <div class="knob-wrapper"><div class="knob knob-silver" id="knob-octave-dry" data-param="octave-dry" data-min="0" data-max="100" data-val="85"></div></div>
                         </div>
                     </div>
-
                     <button id="switch-octave" class="stomp-switch mt-2"></button>
                 </div>
 
-                <!-- PEDAL 5: CABINET IR SIMULATOR -->
-                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center relative border-t-4 border-red-500">
+                <!-- Cabinet IR -->
+                <div class="pedal-box p-4 rounded-xl flex flex-col justify-between items-center text-center border-t-4 border-red-500">
                     <div class="flex justify-between items-center w-full mb-2">
                         <span class="text-[11px] font-black font-orbitron text-red-400">GABINETE IR SIM</span>
                         <span id="led-cab" class="led-indicator active-red"></span>
                     </div>
-
                     <div class="w-full my-3 flex flex-col gap-2">
                         <label class="text-[9px] text-slate-400 font-bold">PERFIL DE RESPOSTA</label>
-                        <select id="select-cab" class="bg-black text-yellow-500 font-orbitron text-[11px] p-2 rounded border border-slate-700 outline-none cursor-pointer text-center">
+                        <select id="select-cab" class="bg-black text-yellow-500 font-orbitron text-[11px] p-2 rounded border border-slate-700 outline-none text-center">
                             <option value="8x10">Ampeg SVT 8x10</option>
                             <option value="4x10">Markbass 4x10</option>
                             <option value="2x12">Darkglass 2x12</option>
@@ -568,73 +486,52 @@
                             <option value="direct">Direct Box (Flat)</option>
                         </select>
                     </div>
-
                     <button id="switch-cab" class="stomp-switch mt-2"></button>
                 </div>
-
             </div>
         </section>
 
-        <!-- PLATFORM SUITE: LOOPER, RECORD & EXPORT, JAM TRACKS PLAYER, METRONOME -->
+        <!-- SECTION 4: RECORDER & JAM TRACKS / METRONOME -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-            <!-- Bass Looper & HD Recorder -->
             <div class="lg:col-span-6 rack-panel p-5 rounded-2xl flex flex-col justify-between">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-4">
-                    <h3 class="text-sm font-bold font-orbitron text-white flex items-center gap-2">
-                        <i class="fa-solid fa-circle-dot text-red-500"></i> GRAVADOR HD & LOOPER DE BAIXO
+                    <h3 class="text-sm font-bold font-orbitron text-white">
+                        <i class="fa-solid fa-circle-dot text-red-500 mr-1"></i> GRAVADOR MASTER & LOOPER
                     </h3>
                     <span id="looper-status" class="text-xs font-mono font-bold text-slate-400">PRONTO</span>
                 </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <!-- Recorder Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-black/50 p-3 rounded-xl border border-slate-800 flex flex-col justify-between">
-                        <span class="text-[10px] font-bold text-slate-400 font-orbitron block mb-2">GRAVAÇÃO MASTER (MP3)</span>
+                        <span class="text-[10px] font-bold text-slate-400 font-orbitron block mb-2">GRAVAÇÃO MASTER</span>
                         <div class="flex items-center gap-2 mb-3">
-                            <button id="btn-record-master" class="flex-1 py-2 rounded bg-red-600 hover:bg-red-500 text-white font-bold text-xs font-orbitron transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-record-vinyl"></i> GRAVAR
-                            </button>
-                            <button id="btn-stop-master" disabled class="px-3 py-2 rounded bg-slate-800 text-slate-500 font-bold text-xs font-orbitron">
-                                PARAR
-                            </button>
+                            <button id="btn-record-master" class="flex-1 py-2 rounded bg-red-600 hover:bg-red-500 text-white font-bold text-xs font-orbitron">GRAVAR</button>
+                            <button id="btn-stop-master" disabled class="px-3 py-2 rounded bg-slate-800 text-slate-500 font-bold text-xs font-orbitron">PARAR</button>
                         </div>
-                        <a id="download-recording" class="hidden w-full py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-orbitron rounded text-center transition">
-                            <i class="fa-solid fa-download mr-1"></i> BAIXAR AUDIO MP3
-                        </a>
+                        <a id="download-recording" class="hidden w-full py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-orbitron rounded text-center">BAIXAR ÁUDIO</a>
                     </div>
-
-                    <!-- Looper Controls -->
                     <div class="bg-black/50 p-3 rounded-xl border border-slate-800 flex flex-col justify-between">
                         <span class="text-[10px] font-bold text-slate-400 font-orbitron block mb-2">LOOPER RÁPIDO</span>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="btn-looper-rec" class="py-2 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px] font-orbitron">REC/OVER</button>
-                            <button id="btn-looper-play" class="py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] font-orbitron">PLAY</button>
+                            <button id="btn-looper-rec" class="py-2 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px] font-orbitron">REC</button>
+                            <button id="btn-looper-play" class="py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] font-orbitron">PLAY/STOP</button>
                             <button id="btn-looper-clear" class="col-span-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] font-orbitron">LIMPAR LOOP</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Jam Tracks Player & Metronome -->
             <div class="lg:col-span-6 rack-panel p-5 rounded-2xl flex flex-col justify-between">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-4">
-                    <h3 class="text-sm font-bold font-orbitron text-white flex items-center gap-2">
-                        <i class="fa-solid fa-drum text-yellow-500"></i> JAM TRACKS PLAYER & METRÔNOMO
+                    <h3 class="text-sm font-bold font-orbitron text-white">
+                        <i class="fa-solid fa-drum text-yellow-500 mr-1"></i> JAM TRACKS & METRÔNOMO
                     </h3>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-mono font-bold text-cyan-400" id="metronome-bpm-val">120 BPM</span>
-                    </div>
+                    <span class="text-xs font-mono font-bold text-cyan-400" id="metronome-bpm-val">120 BPM</span>
                 </div>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Jam Player -->
                     <div class="bg-black/50 p-3 rounded-xl border border-slate-800 flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-[10px] font-bold text-slate-400 font-orbitron">BACKING TRACKS</span>
-                            <button onclick="document.getElementById('jam-file-input').click()" class="text-[10px] font-bold text-yellow-500 hover:underline">
-                                + Carregar MP3
-                            </button>
+                            <button onclick="document.getElementById('jam-file-input').click()" class="text-[10px] font-bold text-yellow-500 hover:underline">+ Carregar Áudio</button>
                             <input type="file" id="jam-file-input" accept="audio/*" class="hidden">
                         </div>
                         <audio id="jam-player" controls class="w-full h-8 accent-yellow-500 mb-2"></audio>
@@ -644,969 +541,740 @@
                             <span id="txt-jam-speed">1.0x</span>
                         </div>
                     </div>
-
-                    <!-- Metronome -->
                     <div class="bg-black/50 p-3 rounded-xl border border-slate-800 flex flex-col justify-between">
                         <span class="text-[10px] font-bold text-slate-400 font-orbitron block mb-2">METRÔNOMO DIGITAL</span>
                         <div class="flex items-center gap-2 mb-2">
                             <input type="range" id="metronome-bpm" min="40" max="220" value="120" class="flex-1 accent-cyan-500">
                             <button id="btn-tap-tempo" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-cyan-400 rounded border border-slate-700">TAP</button>
                         </div>
-                        <button id="btn-toggle-metronome" class="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron rounded transition">
-                            INICIAR METRÔNOMO
-                        </button>
+                        <button id="btn-toggle-metronome" class="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron rounded">INICIAR METRÔNOMO</button>
                     </div>
                 </div>
             </div>
-
         </section>
+    </main>
 
-    </div>
-
-    <!-- RODAPÉ CLEAN COM APENAS OS BOTÕES/LINKS DE POLÍTICA E TERMOS -->
-    <footer class="w-full bg-slate-950 border-t border-brand-border mt-12 py-6 px-4 lg:px-8 text-slate-400 text-xs">
+    <!-- Footer -->
+    <footer class="w-full bg-slate-950 border-t border-brand-border mt-10 py-5 px-4 lg:px-8 text-slate-400 text-xs">
         <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            
-            <div class="flex items-center gap-3">
-                <div class="w-7 h-7 rounded bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-500 text-xs">
-                    <i class="fa-solid fa-guitar"></i>
-                </div>
-                <span class="text-slate-300 font-semibold text-xs">© Tone Bass Pro Studio</span>
-            </div>
-
-            <!-- Links Clicáveis para Abrir os Termos/Privacidade -->
-            <div class="flex items-center gap-4 text-xs font-medium">
-                <button id="btn-open-privacy" class="text-slate-400 hover:text-yellow-500 transition underline underline-offset-4 cursor-pointer">
-                    Política de Privacidade
-                </button>
+            <span class="text-slate-300 font-semibold">© Tone Bass Pro Studio</span>
+            <div class="flex items-center gap-4">
+                <button id="btn-open-privacy" class="hover:text-yellow-500 underline underline-offset-4">Política de Privacidade</button>
                 <span class="text-slate-700">•</span>
-                <button id="btn-open-terms" class="text-slate-400 hover:text-yellow-500 transition underline underline-offset-4 cursor-pointer">
-                    Termos de Uso
-                </button>
+                <button id="btn-open-terms" class="hover:text-yellow-500 underline underline-offset-4">Termos de Uso</button>
             </div>
-
-            <div class="text-[11px] text-slate-500 font-mono">
-                Criador: <a href="mailto:sistemacmtech@gmail.com" class="text-cyan-400 hover:underline">sistemacmtech@gmail.com</a>
-            </div>
-
+            <span class="text-[11px] text-slate-500 font-mono">Suporte: <a href="mailto:sistemacmtech@gmail.com" class="text-cyan-400 hover:underline">sistemacmtech@gmail.com</a></span>
         </div>
     </footer>
 
-    <!-- MODAL / JANELA FLUTUANTE DE POLÍTICA DE PRIVACIDADE E TERMOS DE USO -->
-    <div id="modal-policy" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 transition-opacity">
-        <div class="bg-slate-900 border border-brand-border rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            
-            <!-- Modal Header -->
-            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-black/40">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-500">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold font-orbitron text-white">POLÍTICA DE PRIVACIDADE & TERMOS DE USO</h3>
-                        <p class="text-[10px] text-slate-400 font-mono">Tone Bass Pro Studio — CM Tech Solutions</p>
-                    </div>
-                </div>
-                <button id="btn-close-modal" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
+    <!-- Modal Política & Termos -->
+    <div id="modal-policy" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-brand-border rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-black/40">
+                <h3 class="text-sm font-bold font-orbitron text-white">POLÍTICA DE PRIVACIDADE & TERMOS</h3>
+                <button id="btn-close-modal" class="p-2 rounded-lg bg-slate-800 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <!-- Modal Content Body -->
-            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs leading-relaxed text-slate-300">
-                
-                <div class="p-3 bg-slate-950 rounded-lg border border-slate-800/80 mb-2">
-                    <span class="block text-[10px] font-bold font-mono text-slate-500 uppercase tracking-wider">Desenvolvedor & Suporte</span>
-                    <span class="text-sm font-semibold text-yellow-500 font-mono">sistemacmtech@gmail.com</span>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold font-orbitron text-yellow-500 uppercase tracking-wider mb-1">1. Processamento e Privacidade de Áudio Local</h4>
-                    <p class="text-slate-400">O aplicativo Tone Bass Pro Studio processa todo o fluxo de entrada e saída de áudio (incluindo captura via microfone, instrumentos ou interfaces) exclusivamente em tempo real no seu próprio dispositivo por meio da Web Audio API. Nenhuma gravação, sinal de som, áudio processado ou informação capturada pelo microfone é enviada, armazenada ou transmitida para servidores externos.</p>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold font-orbitron text-yellow-500 uppercase tracking-wider mb-1">2. Armazenamento de Dados e PWA</h4>
-                    <p class="text-slate-400">Arquivos exportados (gravações MP3/WebM) e faixas de acompanhamento (Backing Tracks) permanecem sob o controle exclusivo e armazenamento temporário do seu próprio navegador ou sistema operacional. O sistema PWA (Progressive Web App) utiliza cache local unicamente para possibilitar a execução offline de todas as ferramentas de áudio do estúdio.</p>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold font-orbitron text-yellow-500 uppercase tracking-wider mb-1">3. Permissões do Sistema</h4>
-                    <p class="text-slate-400">A solicitação de acesso ao microfone é estritamente necessária para a execução do monitoramento ao vivo, afinador cromático de baixo e rack de efeitos DSP. O acesso pode ser concedido ou revogado a qualquer momento nas configurações de privacidade do seu navegador.</p>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold font-orbitron text-yellow-500 uppercase tracking-wider mb-1">4. Isenção de Responsabilidade</h4>
-                    <p class="text-slate-400">O software é disponibilizado "como está". O desenvolvedor não se responsabiliza por eventuais danos aos equipamentos de áudio, alto-falantes ou fones de ouvido decorrentes do uso de níveis excessivos de ganho, volume ou distorção acionados pelo usuário.</p>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold font-orbitron text-yellow-500 uppercase tracking-wider mb-1">5. Contato e Suporte</h4>
-                    <p class="text-slate-400">Dúvidas, sugestões ou suporte técnico sobre esta plataforma digital podem ser encaminhados diretamente ao desenvolvedor responsável pelo e-mail: <a href="mailto:sistemacmtech@gmail.com" class="text-cyan-400 hover:underline font-mono">sistemacmtech@gmail.com</a>.</p>
-                </div>
-
+            <div class="p-5 overflow-y-auto space-y-3 text-xs text-slate-300">
+                <p>Todo o processamento de áudio ocorre localmente no navegador via Web Audio API. O modo Auto Nível ajusta dinamicamente a compressão para manter estabilidade sem envio de dados a servidores externos.</p>
+                <p>Contato: <span class="text-cyan-400 font-mono">sistemacmtech@gmail.com</span></p>
             </div>
-
-            <!-- Modal Footer -->
             <div class="p-4 border-t border-slate-800 bg-black/40 flex justify-end">
-                <button id="btn-close-modal-bottom" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-xs font-orbitron rounded-lg transition">
-                    FECHAR
-                </button>
+                <button id="btn-close-modal-bottom" class="px-4 py-2 bg-yellow-500 text-black font-bold text-xs font-orbitron rounded-lg">FECHAR</button>
             </div>
-
         </div>
     </div>
 
-    <!-- AUDIO ENGINE, DSP MODELS, PLATFORM LOGIC & PWA REGISTRATION -->
     <script>
-        // Lógica de Abertura/Fechamento do Modal de Política de Privacidade e Termos
-        const modalPolicy = document.getElementById('modal-policy');
-        const btnOpenPrivacy = document.getElementById('btn-open-privacy');
-        const btnOpenTerms = document.getElementById('btn-open-terms');
-        const btnCloseModal = document.getElementById('btn-close-modal');
-        const btnCloseModalBottom = document.getElementById('btn-close-modal-bottom');
+        const STORAGE_KEY = 'tone_bass_pro_state_v1';
 
-        const openModal = () => modalPolicy.classList.remove('hidden');
-        const closeModal = () => modalPolicy.classList.add('hidden');
-
-        btnOpenPrivacy.addEventListener('click', openModal);
-        btnOpenTerms.addEventListener('click', openModal);
-        btnCloseModal.addEventListener('click', closeModal);
-        btnCloseModalBottom.addEventListener('click', closeModal);
-
-        modalPolicy.addEventListener('click', (e) => {
-            if (e.target === modalPolicy) closeModal();
-        });
-
-        // Registrador do Service Worker para PWA (Instalação no Celular)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker PWA Registrado com Sucesso:', reg.scope))
-                    .catch(err => console.error('Falha ao Registrar Service Worker PWA:', err));
-            });
+        // PWA Service Worker via Blob (funciona em hospedagem HTTPS sem arquivo externo)
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            const swCode = `
+                const CACHE_NAME = 'tone-bass-pro-v1';
+                self.addEventListener('install', e => {
+                    e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
+                    self.skipWaiting();
+                });
+                self.addEventListener('fetch', e => {
+                    if (e.request.method !== 'GET') return;
+                    e.respondWith(
+                        caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                            const copy = res.clone();
+                            caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+                            return res;
+                        }).catch(() => cached))
+                    );
+                });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
         }
 
-        // Web Audio API State
-        let audioCtx = null;
-        let micStream = null;
-        let micSourceNode = null;
+        // Modal
+        const modalPolicy = document.getElementById('modal-policy');
+        ['btn-open-privacy', 'btn-open-terms'].forEach(id => document.getElementById(id).addEventListener('click', () => modalPolicy.classList.remove('hidden')));
+        ['btn-close-modal', 'btn-close-modal-bottom'].forEach(id => document.getElementById(id).addEventListener('click', () => modalPolicy.classList.add('hidden')));
+        modalPolicy.addEventListener('click', e => { if (e.target === modalPolicy) modalPolicy.classList.add('hidden'); });
 
-        // Gains & Analysers
-        let masterInputGain = null;
-        let masterOutputGain = null;
-        let mainAnalyserNode = null;
+        // Audio State
+        let audioCtx = null, micStream = null, micSourceNode = null;
+        let masterInputGain = null, masterOutputGain = null, limiterNode = null, mainAnalyserNode = null;
 
-        // SansAmp Preamp DSP
-        let sansampEnabled = true;
-        let sansampDriveNode = null;
-        let sansampPresenceNode = null;
-        let sansampBassNode = null;
-        let sansampTrebleNode = null;
-        let sansampLevelNode = null;
-        let sansampDryGain = null;
-        let sansampWetGain = null;
-        let midShiftFreq = 500;
+        // Sound Filter + Auto Level (AGC)
+        let soundFilterEnabled = true;
+        let hpfNode = null, lpfNode = null;
+        let autoLevelEnabled = true;
+        let agcCompNode = null, agcGainNode = null;
+
+        // SansAmp
+        let sansampEnabled = true, sansampDriveNode = null, sansampPresenceNode = null, sansampBassNode = null, sansampTrebleNode = null, sansampLevelNode = null, sansampDryGain = null, sansampWetGain = null, midShiftFreq = 500;
+        const sansampParams = { drive: 45, presence: 55, blend: 85, bass: 3, treble: 2, level: 70 };
 
         // 10-Band EQ
         let eqEnabled = true;
         const eqFrequencies = [31.25, 62.5, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
-        let eqFilters = [];
+        let eqFilters = [], eqValues = [0,0,0,0,0,0,0,0,0,0];
 
-        // Pedals DSP
+        // Pedals
         let compEnabled = false, compNode = null;
         let filterEnabled = false, filterNode = null;
-        
-        // True Stereo Chorus DSP Nodes
-        let chorusEnabled = false;
-        let chorusSplitter = null;
-        let chorusMerger = null;
-        let chorusDelayLeft = null;
-        let chorusDelayRight = null;
-        let chorusLfoLeft = null;
-        let chorusLfoRight = null;
-        let chorusLfoGainLeft = null;
-        let chorusLfoGainRight = null;
-        let chorusDryGain = null;
-        let chorusWetGain = null;
-
-        let octaveEnabled = false, octaveGainNode = null, octaveSubGainNode = null;
+        let chorusEnabled = false, chorusDelayLeft = null, chorusDelayRight = null, chorusLfoLeft = null, chorusLfoRight = null, chorusLfoGainLeft = null, chorusLfoGainRight = null, chorusDryGain = null, chorusWetGain = null;
+        let octaveEnabled = false, subOscNode = null, subGainNode = null, octaveDryGain = null;
         let cabEnabled = true, cabFilterNode = null;
 
-        // Recorder & Looper State
-        let mediaRecorder = null;
-        let recordedChunks = [];
-        let looperBuffer = null;
-        let looperSource = null;
-        let isLooperRecording = false;
+        // Recorder & Looper
+        let mediaRecorder = null, recordedChunks = [], looperRecorder = null, looperChunks = [], looperAudioUrl = null, looperAudioEl = null, isLooperRecording = false;
+        let isMetronomeRunning = false, metronomeInterval = null, tapTimes = [];
 
-        // Metronome State
-        let isMetronomeRunning = false;
-        let metronomeInterval = null;
-        let tapTimes = [];
-
-        // SansAmp Model Parameters
-        const sansampParams = {
-            drive: 45,
-            presence: 55,
-            blend: 85,
-            bass: 3,
-            treble: 2,
-            level: 70
-        };
-
-        /* --- Render 10-Band EQ Faders UI --- */
+        // Render EQ Faders
         const eqContainer = document.getElementById('eq-faders-container');
         eqFrequencies.forEach((freq, idx) => {
-            const freqText = freq >= 1000 ? `${freq / 1000}k` : `${Math.round(freq)}`;
-            const faderHTML = `
+            const label = freq >= 1000 ? `${freq / 1000}k` : `${Math.round(freq)}`;
+            eqContainer.insertAdjacentHTML('beforeend', `
                 <div class="flex flex-col items-center gap-2">
                     <span class="text-[9px] font-mono font-bold text-cyan-400" id="eq-val-${idx}">0dB</span>
                     <div class="eq-fader-track" id="fader-track-${idx}">
                         <div class="eq-fader-thumb" id="fader-thumb-${idx}" style="bottom: 67px;"></div>
                     </div>
-                    <span class="text-[9px] font-orbitron font-bold text-slate-300">${freqText}</span>
+                    <span class="text-[9px] font-orbitron font-bold text-slate-300">${label}</span>
                 </div>
-            `;
-            eqContainer.insertAdjacentHTML('beforeend', faderHTML);
+            `);
         });
 
-        /* --- Audio Context Engine Initialization --- */
+        function makeTubeCurve(amount) {
+            const k = amount, n = 44100, curve = new Float32Array(n);
+            for (let i = 0; i < n; i++) {
+                const x = (i * 2) / n - 1;
+                curve[i] = (Math.PI + k) * x / (Math.PI + k * Math.abs(x));
+            }
+            return curve;
+        }
+
+        function applyCabPreset(type) {
+            if (!cabFilterNode) return;
+            const map = {
+                '8x10': ['lowpass', 4200, 1.2],
+                '4x10': ['lowpass', 5200, 0.9],
+                '2x12': ['lowpass', 4800, 1.1],
+                '1x15': ['lowpass', 3400, 1.4],
+                'direct': ['allpass', 1000, 1]
+            };
+            const [t, f, q] = map[type] || map['8x10'];
+            cabFilterNode.type = t;
+            cabFilterNode.frequency.value = f;
+            cabFilterNode.Q.value = q;
+        }
+
+        function updateSansAmpDSP() {
+            if (!audioCtx) return;
+            sansampDriveNode.curve = makeTubeCurve(sansampParams.drive * 1.8);
+            sansampPresenceNode.gain.value = (sansampParams.presence - 50) / 4;
+            sansampBassNode.gain.value = sansampParams.bass;
+            sansampTrebleNode.gain.value = sansampParams.treble;
+            sansampLevelNode.gain.value = sansampParams.level / 50;
+            const blend = sansampParams.blend / 100;
+            sansampWetGain.gain.value = blend;
+            sansampDryGain.gain.value = 1 - blend;
+        }
+
+        function updateAutoLevelDSP() {
+            if (!audioCtx || !agcCompNode || !agcGainNode) return;
+            if (autoLevelEnabled) {
+                agcCompNode.threshold.setTargetAtTime(-22, audioCtx.currentTime, 0.05);
+                agcCompNode.ratio.setTargetAtTime(5, audioCtx.currentTime, 0.05);
+                agcGainNode.gain.setTargetAtTime(1.35, audioCtx.currentTime, 0.08);
+            } else {
+                agcCompNode.threshold.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+                agcCompNode.ratio.setTargetAtTime(1, audioCtx.currentTime, 0.05);
+                agcGainNode.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.08);
+            }
+        }
+
         async function initAudioEngine() {
             if (audioCtx) return;
-
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext({ latencyHint: 'interactive' });
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx({ latencyHint: 'interactive' });
 
             masterInputGain = audioCtx.createGain();
+            masterInputGain.gain.value = parseFloat(document.getElementById('master-input-gain').value);
+
             masterOutputGain = audioCtx.createGain();
+            masterOutputGain.gain.value = parseFloat(document.getElementById('master-output-gain').value);
+
+            // Limiter de proteção contra clip severo
+            limiterNode = audioCtx.createDynamicsCompressor();
+            limiterNode.threshold.value = -1.5;
+            limiterNode.knee.value = 0;
+            limiterNode.ratio.value = 20;
+            limiterNode.attack.value = 0.003;
+            limiterNode.release.value = 0.1;
 
             mainAnalyserNode = audioCtx.createAnalyser();
             mainAnalyserNode.fftSize = 2048;
 
-            // SansAmp Nodes
+            // Filtro de Som (HPF + LPF)
+            hpfNode = audioCtx.createBiquadFilter();
+            hpfNode.type = 'highpass';
+            hpfNode.frequency.value = parseFloat(document.getElementById('hpf-freq').value);
+
+            lpfNode = audioCtx.createBiquadFilter();
+            lpfNode.type = 'lowpass';
+            lpfNode.frequency.value = parseFloat(document.getElementById('lpf-freq').value);
+
+            // Auto Nível (AGC)
+            agcCompNode = audioCtx.createDynamicsCompressor();
+            agcCompNode.knee.value = 24;
+            agcCompNode.attack.value = 0.015;
+            agcCompNode.release.value = 0.35;
+            agcGainNode = audioCtx.createGain();
+            updateAutoLevelDSP();
+
+            // SansAmp
             sansampDriveNode = audioCtx.createWaveShaper();
-            sansampPresenceNode = audioCtx.createBiquadFilter();
-            sansampPresenceNode.type = 'highshelf';
-            sansampPresenceNode.frequency.value = 3000;
-
-            sansampBassNode = audioCtx.createBiquadFilter();
-            sansampBassNode.type = 'lowshelf';
-            sansampBassNode.frequency.value = 80;
-
-            sansampTrebleNode = audioCtx.createBiquadFilter();
-            sansampTrebleNode.type = 'highshelf';
-            sansampTrebleNode.frequency.value = 3200;
-
+            sansampPresenceNode = audioCtx.createBiquadFilter(); sansampPresenceNode.type = 'highshelf'; sansampPresenceNode.frequency.value = 3000;
+            sansampBassNode = audioCtx.createBiquadFilter(); sansampBassNode.type = 'lowshelf'; sansampBassNode.frequency.value = 80;
+            sansampTrebleNode = audioCtx.createBiquadFilter(); sansampTrebleNode.type = 'highshelf'; sansampTrebleNode.frequency.value = 3200;
             sansampLevelNode = audioCtx.createGain();
             sansampDryGain = audioCtx.createGain();
             sansampWetGain = audioCtx.createGain();
-
             updateSansAmpDSP();
 
-            // 10-Band EQ Filters
-            eqFilters = eqFrequencies.map(freq => {
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'peaking';
-                filter.frequency.value = freq;
-                filter.Q.value = 1.4;
-                filter.gain.value = 0;
-                return filter;
+            // 10-Band EQ
+            eqFilters = eqFrequencies.map((freq, i) => {
+                const f = audioCtx.createBiquadFilter();
+                f.type = 'peaking';
+                f.frequency.value = freq;
+                f.Q.value = 1.4;
+                f.gain.value = eqValues[i] || 0;
+                return f;
             });
-            for (let i = 0; i < eqFilters.length - 1; i++) {
-                eqFilters[i].connect(eqFilters[i + 1]);
-            }
+            for (let i = 0; i < eqFilters.length - 1; i++) eqFilters[i].connect(eqFilters[i + 1]);
 
-            // Compressor
+            // Pedals
             compNode = audioCtx.createDynamicsCompressor();
-            compNode.threshold.value = -24;
-            compNode.knee.value = 30;
-            compNode.ratio.value = 6;
-            compNode.attack.value = 0.025;
-            compNode.release.value = 0.25;
+            compNode.threshold.value = -24; compNode.knee.value = 30; compNode.ratio.value = 6;
 
-            // Auto-Wah Filter
             filterNode = audioCtx.createBiquadFilter();
-            filterNode.type = 'lowpass';
-            filterNode.frequency.value = 800;
-            filterNode.Q.value = 6;
+            filterNode.type = 'lowpass'; filterNode.frequency.value = 800; filterNode.Q.value = 6;
 
-            // True Stereo Bass Chorus DSP Setup
-            chorusSplitter = audioCtx.createChannelSplitter(2);
-            chorusMerger = audioCtx.createChannelMerger(2);
-            chorusDelayLeft = audioCtx.createDelay();
-            chorusDelayRight = audioCtx.createDelay();
-            chorusDelayLeft.delayTime.value = 0.022;
-            chorusDelayRight.delayTime.value = 0.028;
+            chorusDelayLeft = audioCtx.createDelay(); chorusDelayLeft.delayTime.value = 0.022;
+            chorusDelayRight = audioCtx.createDelay(); chorusDelayRight.delayTime.value = 0.028;
+            chorusDryGain = audioCtx.createGain(); chorusDryGain.gain.value = 0.7;
+            chorusWetGain = audioCtx.createGain(); chorusWetGain.gain.value = 0.5;
+            chorusLfoLeft = audioCtx.createOscillator(); chorusLfoRight = audioCtx.createOscillator();
+            chorusLfoGainLeft = audioCtx.createGain(); chorusLfoGainRight = audioCtx.createGain();
+            const cRate = parseFloat(document.getElementById('knob-chorus-rate').dataset.val) || 1.2;
+            const cDepth = parseFloat(document.getElementById('knob-chorus-depth').dataset.val) || 50;
+            chorusLfoLeft.frequency.value = cRate; chorusLfoRight.frequency.value = cRate;
+            chorusLfoGainLeft.gain.value = (cDepth / 100) * 0.006; chorusLfoGainRight.gain.value = (cDepth / 100) * 0.006;
+            chorusLfoLeft.connect(chorusLfoGainLeft); chorusLfoRight.connect(chorusLfoGainRight);
+            chorusLfoGainLeft.connect(chorusDelayLeft.delayTime); chorusLfoGainRight.connect(chorusDelayRight.delayTime);
+            chorusLfoLeft.start(); chorusLfoRight.start();
 
-            chorusDryGain = audioCtx.createGain();
-            chorusWetGain = audioCtx.createGain();
-            chorusDryGain.gain.value = 0.7;
-            chorusWetGain.gain.value = 0.5;
+            // Sub Octaver (suporte real de sub-harmônico)
+            subOscNode = audioCtx.createOscillator(); subOscNode.type = 'sine'; subOscNode.frequency.value = 55;
+            subGainNode = audioCtx.createGain(); subGainNode.gain.value = 0.22;
+            octaveDryGain = audioCtx.createGain(); octaveDryGain.gain.value = 0.85;
+            subOscNode.connect(subGainNode);
+            subOscNode.start();
 
-            chorusLfoLeft = audioCtx.createOscillator();
-            chorusLfoRight = audioCtx.createOscillator();
-            chorusLfoGainLeft = audioCtx.createGain();
-            chorusLfoGainRight = audioCtx.createGain();
-
-            const currentRate = parseFloat(document.getElementById('knob-chorus-rate').dataset.val) || 1.2;
-            const currentDepth = parseFloat(document.getElementById('knob-chorus-depth').dataset.val) || 50;
-
-            chorusLfoLeft.frequency.value = currentRate;
-            chorusLfoRight.frequency.value = currentRate;
-            
-            chorusLfoGainLeft.gain.value = (currentDepth / 100) * 0.006;
-            chorusLfoGainRight.gain.value = (currentDepth / 100) * 0.006;
-
-            chorusLfoLeft.connect(chorusLfoGainLeft);
-            chorusLfoRight.connect(chorusLfoGainRight);
-            chorusLfoGainLeft.connect(chorusDelayLeft.delayTime);
-            chorusLfoGainRight.connect(chorusDelayRight.delayTime);
-
-            chorusLfoLeft.start();
-            chorusLfoRight.start();
-
-            // Cabinet Simulation
             cabFilterNode = audioCtx.createBiquadFilter();
-            applyCabSimPreset('8x10');
+            applyCabPreset(document.getElementById('select-cab').value);
 
-            // Visual Loop Processors
-            requestAnimationFrame(processAudioVisuals);
+            requestAnimationFrame(processVU);
             drawEQSpectrumCanvas();
         }
 
-        /* --- Reconnect Web Audio Graph --- */
         function rebuildAudioGraph() {
             if (!audioCtx || !micSourceNode) return;
-
             micSourceNode.disconnect();
             masterInputGain.disconnect();
             micSourceNode.connect(masterInputGain);
 
             let current = masterInputGain;
 
-            // 1. SansAmp Preamp
+            // Filtro de Som (HPF -> LPF)
+            if (soundFilterEnabled) {
+                current.connect(hpfNode);
+                hpfNode.connect(lpfNode);
+                current = lpfNode;
+            }
+
+            // Auto Nível (AGC)
+            if (autoLevelEnabled) {
+                current.connect(agcCompNode);
+                agcCompNode.connect(agcGainNode);
+                current = agcGainNode;
+            }
+
+            // SansAmp
             if (sansampEnabled) {
                 current.connect(sansampDryGain);
-
                 current.connect(sansampDriveNode);
                 sansampDriveNode.connect(sansampPresenceNode);
                 sansampPresenceNode.connect(sansampBassNode);
                 sansampBassNode.connect(sansampTrebleNode);
                 sansampTrebleNode.connect(sansampLevelNode);
                 sansampLevelNode.connect(sansampWetGain);
-
-                const merger = audioCtx.createGain();
-                sansampDryGain.connect(merger);
-                sansampWetGain.connect(merger);
-
-                current = merger;
+                const sum = audioCtx.createGain();
+                sansampDryGain.connect(sum);
+                sansampWetGain.connect(sum);
+                current = sum;
             }
 
-            // 2. 10-Band EQ
+            // 10-Band EQ
             if (eqEnabled) {
                 current.connect(eqFilters[0]);
                 current = eqFilters[eqFilters.length - 1];
             }
 
-            // 3. Compressor
-            if (compEnabled) {
-                current.connect(compNode);
-                current = compNode;
-            }
+            // Pedais
+            if (compEnabled) { current.connect(compNode); current = compNode; }
+            if (filterEnabled) { current.connect(filterNode); current = filterNode; }
 
-            // 4. Auto-Wah Filter
-            if (filterEnabled) {
-                current.connect(filterNode);
-                current = filterNode;
-            }
-
-            // 5. Stereo Chorus (True Stereo L/R Path)
             if (chorusEnabled) {
-                const chorusInput = current;
-                const chorusSum = audioCtx.createGain();
-
-                chorusInput.connect(chorusDryGain);
-                chorusDryGain.connect(chorusSum);
-
-                chorusInput.connect(chorusDelayLeft);
-                chorusInput.connect(chorusDelayRight);
-
-                chorusDelayLeft.connect(chorusWetGain);
-                chorusDelayRight.connect(chorusWetGain);
-
-                chorusWetGain.connect(chorusSum);
-
-                current = chorusSum;
+                const sum = audioCtx.createGain();
+                current.connect(chorusDryGain); chorusDryGain.connect(sum);
+                current.connect(chorusDelayLeft); chorusDelayLeft.connect(chorusWetGain);
+                current.connect(chorusDelayRight); chorusDelayRight.connect(chorusWetGain);
+                chorusWetGain.connect(sum);
+                current = sum;
             }
 
-            // 6. Cabinet IR Sim
-            if (cabEnabled) {
-                current.connect(cabFilterNode);
-                current = cabFilterNode;
+            if (octaveEnabled) {
+                const sum = audioCtx.createGain();
+                const subVal = parseFloat(document.getElementById('knob-octave-sub').dataset.val) / 100;
+                const dryVal = parseFloat(document.getElementById('knob-octave-dry').dataset.val) / 100;
+                octaveDryGain.gain.value = dryVal;
+                subGainNode.gain.value = subVal * 0.4;
+                current.connect(octaveDryGain); octaveDryGain.connect(sum);
+                subGainNode.connect(sum);
+                current = sum;
             }
 
-            // Master Output & Analyser
+            if (cabEnabled) { current.connect(cabFilterNode); current = cabFilterNode; }
+
             current.connect(masterOutputGain);
-            masterOutputGain.connect(audioCtx.destination);
-            masterOutputGain.connect(mainAnalyserNode);
+            masterOutputGain.connect(limiterNode);
+            limiterNode.connect(audioCtx.destination);
+            limiterNode.connect(mainAnalyserNode);
         }
 
-        /* --- Distortion WaveShaper Engine --- */
-        function makeTubeSaturationCurve(amount) {
-            const k = amount;
-            const n_samples = 44100;
-            const curve = new Float32Array(n_samples);
-            for (let i = 0; i < n_samples; ++i) {
-                const x = (i * 2) / n_samples - 1;
-                curve[i] = (Math.PI + k) * x / (Math.PI + k * Math.abs(x));
-            }
-            return curve;
-        }
-
-        function updateSansAmpDSP() {
-            if (!audioCtx) return;
-            sansampDriveNode.curve = makeTubeSaturationCurve(sansampParams.drive * 1.8);
-            sansampPresenceNode.gain.value = (sansampParams.presence - 50) / 4;
-            sansampBassNode.gain.value = sansampParams.bass;
-            sansampTrebleNode.gain.value = sansampParams.treble;
-            sansampLevelNode.gain.value = sansampParams.level / 50;
-
-            const blendVal = sansampParams.blend / 100;
-            sansampWetGain.gain.value = blendVal;
-            sansampDryGain.gain.value = 1 - blendVal;
-        }
-
-        function applyCabSimPreset(type) {
-            if (!cabFilterNode) return;
-            if (type === '8x10') {
-                cabFilterNode.type = 'lowpass';
-                cabFilterNode.frequency.value = 4200;
-                cabFilterNode.Q.value = 1.2;
-            } else if (type === '4x10') {
-                cabFilterNode.type = 'lowpass';
-                cabFilterNode.frequency.value = 5200;
-                cabFilterNode.Q.value = 0.9;
-            } else if (type === '2x12') {
-                cabFilterNode.type = 'lowpass';
-                cabFilterNode.frequency.value = 4800;
-                cabFilterNode.Q.value = 1.1;
-            } else if (type === '1x15') {
-                cabFilterNode.type = 'lowpass';
-                cabFilterNode.frequency.value = 3400;
-                cabFilterNode.Q.value = 1.4;
-            } else {
-                cabFilterNode.type = 'allpass';
-            }
-        }
-
-        /* --- Realtime VU Meter & Chromatic Pitch Tuner Process --- */
+        // VU Meter
         const needleEl = document.getElementById('vu-needle');
-        const tunerNoteEl = document.getElementById('tuner-note');
-        const tunerFreqEl = document.getElementById('tuner-freq');
-        const tunerCentsEl = document.getElementById('tuner-cents');
         const ledClip = document.getElementById('led-clip');
+        const autoBadge = document.getElementById('auto-level-badge');
 
-        const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-
-        function processAudioVisuals() {
+        function processVU() {
             if (!mainAnalyserNode) return;
-
-            const buffer = new Float32Array(mainAnalyserNode.fftSize);
-            mainAnalyserNode.getFloatTimeDomainData(buffer);
-
-            // Peak & RMS
-            let sum = 0;
-            let maxPeak = 0;
-            for (let i = 0; i < buffer.length; i++) {
-                const val = Math.abs(buffer[i]);
-                if (val > maxPeak) maxPeak = val;
-                sum += val * val;
+            const buf = new Float32Array(mainAnalyserNode.fftSize);
+            mainAnalyserNode.getFloatTimeDomainData(buf);
+            let sum = 0, peak = 0;
+            for (let i = 0; i < buf.length; i++) {
+                const v = Math.abs(buf[i]);
+                if (v > peak) peak = v;
+                sum += v * v;
             }
-            const rms = Math.sqrt(sum / buffer.length);
+            const rms = Math.sqrt(sum / buf.length);
             const db = 20 * Math.log10(Math.max(rms, 0.0001));
-
-            // Peak Clip Warning Light
-            if (maxPeak >= 0.98) {
-                ledClip.className = 'led-indicator active-red';
+            ledClip.className = peak >= 0.98 ? 'led-indicator active-red' : 'led-indicator';
+            const clamped = Math.max(-40, Math.min(3, db));
+            needleEl.style.transform = `rotate(${((clamped + 40) / 43) * 90 - 45}deg)`;
+            if (autoLevelEnabled && agcCompNode) {
+                const gr = Math.round(agcCompNode.reduction || 0);
+                autoBadge.textContent = `AGC ${gr}dB`;
             } else {
-                ledClip.className = 'led-indicator';
+                autoBadge.textContent = 'AGC OFF';
             }
-
-            // VU Meter Needle rotation
-            const clampedDb = Math.max(-40, Math.min(3, db));
-            const angle = ((clampedDb + 40) / 43) * 90 - 45;
-            needleEl.style.transform = `rotate(${angle}deg)`;
-
-            // Bass Pitch Auto-Correlation Tuner
-            if (rms > 0.015) {
-                const pitch = autoCorrelatePitch(buffer, audioCtx.sampleRate);
-                if (pitch !== -1) {
-                    const noteNum = 12 * (Math.log(pitch / 440) / Math.log(2)) + 69;
-                    const roundedNote = Math.round(noteNum);
-                    const noteName = noteNames[roundedNote % 12];
-                    const cents = Math.floor((noteNum - roundedNote) * 100);
-
-                    tunerNoteEl.innerText = noteName;
-                    tunerFreqEl.innerText = `${pitch.toFixed(1)} Hz`;
-                    tunerCentsEl.innerText = `${cents > 0 ? '+' : ''}${cents} cents`;
-
-                    // Tuning visual indicators
-                    document.getElementById('tune-flat').style.opacity = cents < -10 ? '1' : '0.2';
-                    document.getElementById('tune-sharp').style.opacity = cents > 10 ? '1' : '0.2';
-                    document.getElementById('tune-perfect').style.opacity = Math.abs(cents) <= 10 ? '1' : '0.2';
-                }
-            } else {
-                tunerNoteEl.innerText = "--";
-                tunerFreqEl.innerText = "0.0 Hz";
-                tunerCentsEl.innerText = "0 cents";
-            }
-
-            requestAnimationFrame(processAudioVisuals);
+            requestAnimationFrame(processVU);
         }
 
-        function autoCorrelatePitch(buf, sampleRate) {
-            let SIZE = buf.length;
-            let rms = 0;
-            for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
-            rms = Math.sqrt(rms / SIZE);
-            if (rms < 0.01) return -1;
-
-            let r1 = 0, r2 = SIZE - 1, thres = 0.2;
-            for (let i = 0; i < SIZE / 2; i++) {
-                if (Math.abs(buf[i]) < thres) { r1 = i; break; }
-            }
-            for (let i = 1; i < SIZE / 2; i++) {
-                if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
-            }
-
-            buf = buf.slice(r1, r2);
-            SIZE = buf.length;
-
-            let c = new Array(SIZE).fill(0);
-            for (let i = 0; i < SIZE; i++) {
-                for (let j = 0; j < SIZE - i; j++) {
-                    c[i] = c[i] + buf[j] * buf[j + i];
-                }
-            }
-
-            let d = 0; while (c[d] > c[d + 1]) d++;
-            let maxval = -1, maxpos = -1;
-            for (let i = d; i < SIZE; i++) {
-                if (c[i] > maxval) {
-                    maxval = c[i];
-                    maxpos = i;
-                }
-            }
-            let T0 = maxpos;
-            return sampleRate / T0;
-        }
-
-        /* --- EQ Response Spectrum Canvas Drawing --- */
         function drawEQSpectrumCanvas() {
             const canvas = document.getElementById('eq-canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = canvas.clientWidth;
             canvas.height = canvas.clientHeight;
-
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Draw Frequency Grid
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255,255,255,0.06)';
             for (let i = 0; i < canvas.width; i += 30) {
-                ctx.beginPath();
-                ctx.moveTo(i, 0);
-                ctx.lineTo(i, canvas.height);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
             }
 
-            // Draw Frequency Curve
             ctx.beginPath();
-            ctx.strokeStyle = '#06b6d4';
+            ctx.strokeStyle = eqEnabled ? '#06b6d4' : '#64748b';
             ctx.lineWidth = 2;
-
             for (let x = 0; x < canvas.width; x++) {
                 const freq = 20 * Math.pow(1000, x / canvas.width);
                 let totalGain = 0;
-
-                eqFilters.forEach(filter => {
-                    const fVal = filter.frequency.value;
-                    const gain = filter.gain.value;
+                eqFrequencies.forEach((fVal, i) => {
+                    const g = eqFilters[i] ? eqFilters[i].gain.value : eqValues[i];
                     const dist = Math.abs(Math.log2(freq / fVal));
-                    if (dist < 1) {
-                        totalGain += gain * (1 - dist);
-                    }
+                    if (dist < 1) totalGain += g * (1 - dist);
                 });
-
                 const y = (canvas.height / 2) - (totalGain * 3);
-                if (x === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }
             ctx.stroke();
-
             requestAnimationFrame(drawEQSpectrumCanvas);
         }
 
-        // Live Monitoring Button
-        const btnLiveMonitor = document.getElementById('btn-live-monitor');
-        const ledLiveMonitor = document.getElementById('led-live-monitor');
-        const txtLiveMonitor = document.getElementById('txt-live-monitor');
+        // Persistência local
+        function saveState() {
+            const state = {
+                inputGain: document.getElementById('master-input-gain').value,
+                outputGain: document.getElementById('master-output-gain').value,
+                hpf: document.getElementById('hpf-freq').value,
+                lpf: document.getElementById('lpf-freq').value,
+                soundFilterEnabled,
+                autoLevelEnabled,
+                sansampEnabled,
+                eqEnabled,
+                eqValues,
+                cab: document.getElementById('select-cab').value,
+                knobs: Object.fromEntries([...document.querySelectorAll('.knob')].map(k => [k.dataset.param, k.dataset.val]))
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
 
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const s = JSON.parse(raw);
+                if (s.inputGain !== undefined) {
+                    const el = document.getElementById('master-input-gain');
+                    el.value = s.inputGain;
+                    document.getElementById('txt-input-gain').textContent = `${Math.round(s.inputGain * 100)}%`;
+                }
+                if (s.outputGain !== undefined) {
+                    const el = document.getElementById('master-output-gain');
+                    el.value = s.outputGain;
+                    document.getElementById('txt-output-gain').textContent = `${Math.round(s.outputGain * 100)}%`;
+                }
+                if (s.hpf) { document.getElementById('hpf-freq').value = s.hpf; document.getElementById('txt-hpf').textContent = `${s.hpf} Hz`; }
+                if (s.lpf) { document.getElementById('lpf-freq').value = s.lpf; document.getElementById('txt-lpf').textContent = `${s.lpf} Hz`; }
+                if (typeof s.autoLevelEnabled === 'boolean') {
+                    autoLevelEnabled = s.autoLevelEnabled;
+                    syncAutoLevelUI();
+                }
+                if (s.cab) document.getElementById('select-cab').value = s.cab;
+                if (s.knobs) {
+                    Object.entries(s.knobs).forEach(([param, val]) => {
+                        const knob = document.querySelector(`.knob[data-param="${param}"]`);
+                        if (knob) knob.dataset.val = val;
+                        if (sansampParams.hasOwnProperty(param)) sansampParams[param] = parseFloat(val);
+                    });
+                }
+                if (Array.isArray(s.eqValues)) {
+                    eqValues = s.eqValues;
+                    eqValues.forEach((val, idx) => {
+                        const relY = ((val + 12) / 24) * 150;
+                        document.getElementById(`fader-thumb-${idx}`).style.bottom = `${relY - 8}px`;
+                        document.getElementById(`eq-val-${idx}`).innerText = `${val > 0 ? '+' : ''}${Math.round(val)}dB`;
+                    });
+                }
+            } catch (_) {}
+        }
+
+        function syncAutoLevelUI() {
+            const btn = document.getElementById('btn-auto-level');
+            const led = document.getElementById('led-auto-level');
+            btn.querySelector('span:last-child').textContent = autoLevelEnabled ? 'AUTO NÍVEL: ON' : 'AUTO NÍVEL: OFF';
+            led.className = autoLevelEnabled ? 'led-indicator active-green' : 'led-indicator';
+        }
+
+        // Controls
+        document.getElementById('btn-auto-level').addEventListener('click', () => {
+            autoLevelEnabled = !autoLevelEnabled;
+            syncAutoLevelUI();
+            updateAutoLevelDSP();
+            rebuildAudioGraph();
+            saveState();
+        });
+
+        document.getElementById('btn-filter-sound-toggle').addEventListener('click', (e) => {
+            soundFilterEnabled = !soundFilterEnabled;
+            e.target.textContent = soundFilterEnabled ? 'ATIVO' : 'BYPASS';
+            e.target.className = soundFilterEnabled
+                ? 'px-2.5 py-1 rounded text-[10px] font-orbitron font-bold bg-cyan-600 text-black'
+                : 'px-2.5 py-1 rounded text-[10px] font-orbitron font-bold bg-slate-800 text-slate-400';
+            rebuildAudioGraph();
+            saveState();
+        });
+
+        document.getElementById('hpf-freq').addEventListener('input', e => {
+            document.getElementById('txt-hpf').textContent = `${e.target.value} Hz`;
+            if (hpfNode) hpfNode.frequency.value = parseFloat(e.target.value);
+            saveState();
+        });
+
+        document.getElementById('lpf-freq').addEventListener('input', e => {
+            document.getElementById('txt-lpf').textContent = `${e.target.value} Hz`;
+            if (lpfNode) lpfNode.frequency.value = parseFloat(e.target.value);
+            saveState();
+        });
+
+        document.getElementById('master-input-gain').addEventListener('input', e => {
+            const v = parseFloat(e.target.value);
+            document.getElementById('txt-input-gain').textContent = `${Math.round(v * 100)}%`;
+            if (masterInputGain) masterInputGain.gain.value = v;
+            saveState();
+        });
+
+        document.getElementById('master-output-gain').addEventListener('input', e => {
+            const v = parseFloat(e.target.value);
+            document.getElementById('txt-output-gain').textContent = `${Math.round(v * 100)}%`;
+            if (masterOutputGain) masterOutputGain.gain.value = v;
+            saveState();
+        });
+
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        });
+
+        // Live Monitor
+        const btnLiveMonitor = document.getElementById('btn-live-monitor');
         btnLiveMonitor.addEventListener('click', async () => {
             await initAudioEngine();
             if (audioCtx.state === 'suspended') await audioCtx.resume();
-
             if (!micStream) {
                 try {
-                    micStream = await navigator.mediaDevices.getUserMedia({
-                        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-                    });
+                    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
                     micSourceNode = audioCtx.createMediaStreamSource(micStream);
                     rebuildAudioGraph();
-
-                    ledLiveMonitor.className = 'led-indicator active-green';
-                    txtLiveMonitor.innerText = 'MONITORATIVO ON';
-                    btnLiveMonitor.classList.add('border-emerald-500');
+                    document.getElementById('led-live-monitor').className = 'led-indicator active-green';
+                    document.getElementById('txt-live-monitor').innerText = 'MONITORATIVO ON';
                 } catch (err) {
-                    alert('Erro ao acessar a entrada de áudio: ' + err.message);
+                    alert('Erro ao acessar áudio: ' + err.message);
                 }
             } else {
-                micStream.getTracks().forEach(track => track.stop());
+                micStream.getTracks().forEach(t => t.stop());
                 micStream = null;
-                ledLiveMonitor.className = 'led-indicator';
-                txtLiveMonitor.innerText = 'MONITORAMENTO AO VIVO';
-                btnLiveMonitor.classList.remove('border-emerald-500');
+                micSourceNode = null;
+                document.getElementById('led-live-monitor').className = 'led-indicator';
+                document.getElementById('txt-live-monitor').innerText = 'MONITORAMENTO AO VIVO';
             }
         });
 
-        // Master Volume Sliders
-        document.getElementById('master-input-gain').addEventListener('input', (e) => {
-            if (masterInputGain) masterInputGain.gain.value = parseFloat(e.target.value);
-        });
-        document.getElementById('master-output-gain').addEventListener('input', (e) => {
-            if (masterOutputGain) masterOutputGain.gain.value = parseFloat(e.target.value);
+        // Knobs
+        document.querySelectorAll('.knob').forEach(knob => {
+            let dragging = false, startY = 0;
+            const min = parseFloat(knob.dataset.min), max = parseFloat(knob.dataset.max), param = knob.dataset.param;
+            const updateUI = val => {
+                const pct = (val - min) / (max - min);
+                knob.style.transform = `rotate(${-135 + pct * 270}deg)`;
+                const lbl = document.getElementById(`val-${param}`);
+                if (lbl) lbl.innerText = (param === 'bass' || param === 'treble') ? `${val > 0 ? '+' : ''}${Math.round(val)} dB` : `${Math.round(val)}%`;
+            };
+            updateUI(parseFloat(knob.dataset.val));
+
+            knob.addEventListener('pointerdown', e => { dragging = true; startY = e.clientY; knob.setPointerCapture(e.pointerId); });
+            knob.addEventListener('pointermove', e => {
+                if (!dragging) return;
+                let val = parseFloat(knob.dataset.val) + (startY - e.clientY) * ((max - min) / 100);
+                startY = e.clientY;
+                val = Math.min(max, Math.max(min, val));
+                knob.dataset.val = val;
+                updateUI(val);
+                if (sansampParams.hasOwnProperty(param)) { sansampParams[param] = val; updateSansAmpDSP(); }
+                if (param === 'chorus-rate' && chorusLfoLeft) { chorusLfoLeft.frequency.value = val; chorusLfoRight.frequency.value = val; }
+                if (param === 'chorus-depth' && chorusLfoGainLeft) { const d = (val / 100) * 0.006; chorusLfoGainLeft.gain.value = d; chorusLfoGainRight.gain.value = d; }
+                if (param === 'filter-sense' && filterNode) filterNode.frequency.value = val;
+                if (param === 'filter-reso' && filterNode) filterNode.Q.value = val;
+                if ((param === 'octave-sub' || param === 'octave-dry') && octaveEnabled) rebuildAudioGraph();
+                saveState();
+            });
+            knob.addEventListener('pointerup', () => { dragging = false; });
         });
 
-        // Mid Shift Frequency Toggle
+        // EQ Faders
+        eqFrequencies.forEach((_, idx) => {
+            const track = document.getElementById(`fader-track-${idx}`);
+            const thumb = document.getElementById(`fader-thumb-${idx}`);
+            const valText = document.getElementById(`eq-val-${idx}`);
+            let dragging = false;
+            const setVal = y => {
+                const rect = track.getBoundingClientRect();
+                const relY = Math.max(0, Math.min(rect.height, rect.bottom - y));
+                thumb.style.bottom = `${relY - 8}px`;
+                const gain = ((relY / rect.height) * 24) - 12;
+                eqValues[idx] = gain;
+                valText.innerText = `${gain > 0 ? '+' : ''}${Math.round(gain)}dB`;
+                if (eqFilters[idx]) eqFilters[idx].gain.value = gain;
+                saveState();
+            };
+            track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); setVal(e.clientY); });
+            track.addEventListener('pointermove', e => { if (dragging) setVal(e.clientY); });
+            track.addEventListener('pointerup', () => { dragging = false; });
+        });
+
+        const eqPresets = {
+            flat: [0,0,0,0,0,0,0,0,0,0],
+            slap: [6,4,1,-4,-6,-3,2,5,6,4],
+            vintage: [4,5,3,1,0,-2,-3,-4,-5,-6],
+            modern: [5,3,0,-2,-3,0,3,5,4,2],
+            sub: [8,7,5,1,-2,-4,-5,-6,-6,-6]
+        };
+        document.querySelectorAll('.eq-preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            const vals = eqPresets[btn.dataset.preset];
+            vals.forEach((v, i) => {
+                eqValues[i] = v;
+                if (eqFilters[i]) eqFilters[i].gain.value = v;
+                document.getElementById(`fader-thumb-${i}`).style.bottom = `${((v + 12) / 24) * 150 - 8}px`;
+                document.getElementById(`eq-val-${i}`).innerText = `${v > 0 ? '+' : ''}${v}dB`;
+            });
+            saveState();
+        }));
+
+        // Switches
         document.getElementById('btn-mid-shift').addEventListener('click', () => {
             midShiftFreq = midShiftFreq === 500 ? 1000 : 500;
             document.getElementById('txt-mid-shift').innerText = `${midShiftFreq} Hz`;
         });
+        document.getElementById('switch-sansamp').addEventListener('click', () => { sansampEnabled = !sansampEnabled; document.getElementById('led-sansamp').className = sansampEnabled ? 'led-indicator active-red' : 'led-indicator'; rebuildAudioGraph(); saveState(); });
+        document.getElementById('btn-eq-toggle').addEventListener('click', () => { eqEnabled = !eqEnabled; document.getElementById('led-eq').className = eqEnabled ? 'led-indicator active-cyan' : 'led-indicator'; rebuildAudioGraph(); saveState(); });
+        document.getElementById('switch-comp').addEventListener('click', () => { compEnabled = !compEnabled; document.getElementById('led-comp').className = compEnabled ? 'led-indicator active-cyan' : 'led-indicator'; rebuildAudioGraph(); });
+        document.getElementById('switch-filter').addEventListener('click', () => { filterEnabled = !filterEnabled; document.getElementById('led-filter').className = filterEnabled ? 'led-indicator active-green' : 'led-indicator'; rebuildAudioGraph(); });
+        document.getElementById('switch-chorus').addEventListener('click', () => { chorusEnabled = !chorusEnabled; document.getElementById('led-chorus').className = chorusEnabled ? 'led-indicator active-cyan' : 'led-indicator'; rebuildAudioGraph(); });
+        document.getElementById('switch-octave').addEventListener('click', () => { octaveEnabled = !octaveEnabled; document.getElementById('led-octave').className = octaveEnabled ? 'led-indicator active-amber' : 'led-indicator'; rebuildAudioGraph(); });
+        document.getElementById('switch-cab').addEventListener('click', () => { cabEnabled = !cabEnabled; document.getElementById('led-cab').className = cabEnabled ? 'led-indicator active-red' : 'led-indicator'; rebuildAudioGraph(); });
+        document.getElementById('select-cab').addEventListener('change', e => { applyCabPreset(e.target.value); saveState(); });
 
-        // Interactive Rotary Knobs Logic
-        document.querySelectorAll('.knob').forEach(knob => {
-            let isDragging = false;
-            let startY = 0;
-            let currentVal = parseFloat(knob.dataset.val);
-            const min = parseFloat(knob.dataset.min);
-            const max = parseFloat(knob.dataset.max);
-            const param = knob.dataset.param;
-
-            const updateVisual = (val) => {
-                const pct = (val - min) / (max - min);
-                const angle = -135 + pct * 270;
-                knob.style.transform = `rotate(${angle}deg)`;
-
-                const valLabel = document.getElementById(`val-${param}`);
-                if (valLabel) {
-                    valLabel.innerText = (param === 'bass' || param === 'treble') ? `${val > 0 ? '+' : ''}${val} dB` : `${Math.round(val)}%`;
-                }
-            };
-
-            updateVisual(currentVal);
-
-            knob.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                startY = e.clientY;
-                knob.setPointerCapture(e.pointerId);
-            });
-
-            knob.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
-                const deltaY = startY - e.clientY;
-                startY = e.clientY;
-
-                const step = (max - min) / 100;
-                currentVal = Math.min(max, Math.max(min, currentVal + deltaY * step));
-                knob.dataset.val = currentVal;
-
-                updateVisual(currentVal);
-
-                if (sansampParams.hasOwnProperty(param)) {
-                    sansampParams[param] = currentVal;
-                    updateSansAmpDSP();
-                } else if (param === 'chorus-rate') {
-                    if (chorusLfoLeft && chorusLfoRight) {
-                        chorusLfoLeft.frequency.value = currentVal;
-                        chorusLfoRight.frequency.value = currentVal;
-                    }
-                } else if (param === 'chorus-depth') {
-                    if (chorusLfoGainLeft && chorusLfoGainRight) {
-                        const depthVal = (currentVal / 100) * 0.006;
-                        chorusLfoGainLeft.gain.value = depthVal;
-                        chorusLfoGainRight.gain.value = depthVal;
-                    }
-                } else if (param === 'filter-sense') {
-                    if (filterNode) filterNode.frequency.value = currentVal;
-                } else if (param === 'filter-reso') {
-                    if (filterNode) filterNode.Q.value = currentVal;
-                }
-            });
-
-            knob.addEventListener('pointerup', () => { isDragging = false; });
-        });
-
-        // Preamp Footswitch Toggle
-        document.getElementById('switch-sansamp').addEventListener('click', () => {
-            sansampEnabled = !sansampEnabled;
-            document.getElementById('led-sansamp').className = sansampEnabled ? 'led-indicator active-red' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        // 10-Band EQ Interactive Faders Engine
-        eqFrequencies.forEach((freq, idx) => {
-            const track = document.getElementById(`fader-track-${idx}`);
-            const thumb = document.getElementById(`fader-thumb-${idx}`);
-            const valText = document.getElementById(`eq-val-${idx}`);
-            let isDragging = false;
-
-            const setFaderValue = (y) => {
-                const rect = track.getBoundingClientRect();
-                let relY = rect.bottom - y;
-                relY = Math.max(0, Math.min(rect.height, relY));
-
-                thumb.style.bottom = `${relY - 8}px`;
-
-                const gain = ((relY / rect.height) * 24) - 12;
-                valText.innerText = `${gain > 0 ? '+' : ''}${Math.round(gain)}dB`;
-
-                if (eqFilters[idx]) {
-                    eqFilters[idx].gain.value = gain;
-                }
-            };
-
-            track.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                track.setPointerCapture(e.pointerId);
-                setFaderValue(e.clientY);
-            });
-
-            track.addEventListener('pointermove', (e) => {
-                if (isDragging) setFaderValue(e.clientY);
-            });
-
-            track.addEventListener('pointerup', () => { isDragging = false; });
-        });
-
-        // EQ Toggle Button
-        const btnEqToggle = document.getElementById('btn-eq-toggle');
-        btnEqToggle.addEventListener('click', () => {
-            eqEnabled = !eqEnabled;
-            document.getElementById('led-eq').className = eqEnabled ? 'led-indicator active-cyan' : 'led-indicator';
-            btnEqToggle.innerText = eqEnabled ? 'EQ LIGADO' : 'EQ BYPASS';
-            btnEqToggle.className = eqEnabled ? 'ml-2 px-3 py-1 rounded bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron transition' : 'ml-2 px-3 py-1 rounded bg-slate-800 text-slate-400 font-bold text-xs font-orbitron transition';
-            rebuildAudioGraph();
-        });
-
-        // EQ Presets Definition
-        const eqPresets = {
-            flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            slap: [6, 4, 1, -4, -6, -3, 2, 5, 6, 4],
-            vintage: [4, 5, 3, 1, 0, -2, -3, -4, -5, -6],
-            modern: [5, 3, 0, -2, -3, 0, 3, 5, 4, 2],
-            sub: [8, 7, 5, 1, -2, -4, -5, -6, -6, -6]
-        };
-
-        document.querySelectorAll('.eq-preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const presetKey = btn.dataset.preset;
-                const values = eqPresets[presetKey];
-                values.forEach((val, idx) => {
-                    if (eqFilters[idx]) eqFilters[idx].gain.value = val;
-                    const thumb = document.getElementById(`fader-thumb-${idx}`);
-                    const valText = document.getElementById(`eq-val-${idx}`);
-
-                    const rectHeight = 150;
-                    const relY = ((val + 12) / 24) * rectHeight;
-                    thumb.style.bottom = `${relY - 8}px`;
-                    valText.innerText = `${val > 0 ? '+' : ''}${val}dB`;
-                });
-            });
-        });
-
-        // Modular Pedals Switches
-        document.getElementById('switch-comp').addEventListener('click', () => {
-            compEnabled = !compEnabled;
-            document.getElementById('led-comp').className = compEnabled ? 'led-indicator active-cyan' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        document.getElementById('switch-filter').addEventListener('click', () => {
-            filterEnabled = !filterEnabled;
-            document.getElementById('led-filter').className = filterEnabled ? 'led-indicator active-green' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        document.getElementById('switch-chorus').addEventListener('click', () => {
-            chorusEnabled = !chorusEnabled;
-            document.getElementById('led-chorus').className = chorusEnabled ? 'led-indicator active-cyan' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        document.getElementById('switch-octave').addEventListener('click', () => {
-            octaveEnabled = !octaveEnabled;
-            document.getElementById('led-octave').className = octaveEnabled ? 'led-indicator active-amber' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        document.getElementById('switch-cab').addEventListener('click', () => {
-            cabEnabled = !cabEnabled;
-            document.getElementById('led-cab').className = cabEnabled ? 'led-indicator active-red' : 'led-indicator';
-            rebuildAudioGraph();
-        });
-
-        document.getElementById('select-cab').addEventListener('change', (e) => {
-            applyCabSimPreset(e.target.value);
-        });
-
-        // Audio Recorder Logic
-        const btnRecordMaster = document.getElementById('btn-record-master');
-        const btnStopMaster = document.getElementById('btn-stop-master');
-        const downloadLink = document.getElementById('download-recording');
-
-        btnRecordMaster.addEventListener('click', () => {
-            if (!audioCtx) return;
+        // Master Recorder
+        const btnRec = document.getElementById('btn-record-master'), btnStop = document.getElementById('btn-stop-master'), dlLink = document.getElementById('download-recording');
+        btnRec.addEventListener('click', async () => {
+            await initAudioEngine();
             const dest = audioCtx.createMediaStreamDestination();
-            masterOutputGain.connect(dest);
-
-            let options = { mimeType: 'audio/webm;codecs=opus' };
-            if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-                options = { mimeType: 'audio/mp4' };
-                if (!MediaRecorder.isTypeSupported(options.mimeType)) {
-                    options = {};
-                }
-            }
-
-            mediaRecorder = new MediaRecorder(dest.stream, options);
+            limiterNode.connect(dest);
+            mediaRecorder = new MediaRecorder(dest.stream);
             recordedChunks = [];
-
-            mediaRecorder.ondataavailable = (e) => {
-                if (e.data.size > 0) recordedChunks.push(e.data);
-            };
-
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
             mediaRecorder.onstop = () => {
-                const blob = new Blob(recordedChunks, { type: options.mimeType || 'audio/mp3' });
-                const url = URL.createObjectURL(blob);
-                downloadLink.href = url;
-                downloadLink.download = `ToneBassPro_Take_${Date.now()}.mp3`;
-                downloadLink.classList.remove('hidden');
+                const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+                dlLink.href = URL.createObjectURL(blob);
+                dlLink.download = `ToneBassPro_${Date.now()}.webm`;
+                dlLink.classList.remove('hidden');
             };
-
             mediaRecorder.start();
-            btnRecordMaster.disabled = true;
-            btnStopMaster.disabled = false;
-            btnRecordMaster.classList.add('animate-pulse');
+            btnRec.disabled = true; btnStop.disabled = false; btnRec.classList.add('animate-pulse');
+        });
+        btnStop.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            btnRec.disabled = false; btnStop.disabled = true; btnRec.classList.remove('animate-pulse');
         });
 
-        btnStopMaster.addEventListener('click', () => {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-                btnRecordMaster.disabled = false;
-                btnStopMaster.disabled = true;
-                btnRecordMaster.classList.remove('animate-pulse');
-            }
-        });
-
-        // Jam Track Player
-        document.getElementById('jam-file-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const player = document.getElementById('jam-player');
-                player.src = URL.createObjectURL(file);
-                player.play();
-            }
-        });
-
-        document.getElementById('jam-speed').addEventListener('input', (e) => {
-            const val = parseFloat(e.target.value);
-            document.getElementById('jam-player').playbackRate = val;
-            document.getElementById('txt-jam-speed').innerText = `${val.toFixed(1)}x`;
-        });
-
-        // Metronome Engine
-        const metronomeBpmInput = document.getElementById('metronome-bpm');
-        const metronomeBpmVal = document.getElementById('metronome-bpm-val');
-        const btnToggleMetronome = document.getElementById('btn-toggle-metronome');
-
-        metronomeBpmInput.addEventListener('input', (e) => {
-            metronomeBpmVal.innerText = `${e.target.value} BPM`;
-            if (isMetronomeRunning) {
-                restartMetronome();
-            }
-        });
-
-        btnToggleMetronome.addEventListener('click', () => {
-            if (!isMetronomeRunning) {
-                startMetronome();
-                btnToggleMetronome.innerText = "PARAR METRÔNOMO";
-                btnToggleMetronome.className = "w-full py-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs font-orbitron rounded transition";
+        // Looper
+        const looperStatus = document.getElementById('looper-status');
+        document.getElementById('btn-looper-rec').addEventListener('click', async () => {
+            await initAudioEngine();
+            if (!isLooperRecording) {
+                const dest = audioCtx.createMediaStreamDestination();
+                limiterNode.connect(dest);
+                looperRecorder = new MediaRecorder(dest.stream);
+                looperChunks = [];
+                looperRecorder.ondataavailable = e => { if (e.data.size > 0) looperChunks.push(e.data); };
+                looperRecorder.onstop = () => {
+                    looperAudioUrl = URL.createObjectURL(new Blob(looperChunks, { type: 'audio/webm' }));
+                    looperAudioEl = new Audio(looperAudioUrl);
+                    looperAudioEl.loop = true;
+                    looperStatus.textContent = 'LOOP PRONTO';
+                };
+                looperRecorder.start();
+                isLooperRecording = true;
+                looperStatus.textContent = 'GRAVANDO LOOP';
             } else {
-                stopMetronome();
-                btnToggleMetronome.innerText = "INICIAR METRÔNOMO";
-                btnToggleMetronome.className = "w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron rounded transition";
+                looperRecorder.stop();
+                isLooperRecording = false;
             }
         });
+        document.getElementById('btn-looper-play').addEventListener('click', () => {
+            if (!looperAudioEl) return;
+            if (looperAudioEl.paused) { looperAudioEl.play(); looperStatus.textContent = 'TOCANDO LOOP'; }
+            else { looperAudioEl.pause(); looperStatus.textContent = 'PAUSADO'; }
+        });
+        document.getElementById('btn-looper-clear').addEventListener('click', () => {
+            if (looperAudioEl) { looperAudioEl.pause(); looperAudioEl = null; }
+            looperAudioUrl = null;
+            looperStatus.textContent = 'PRONTO';
+        });
 
-        function playClickSound() {
+        // Jam & Metronome
+        document.getElementById('jam-file-input').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const p = document.getElementById('jam-player');
+            p.src = URL.createObjectURL(f);
+            p.play();
+        });
+        document.getElementById('jam-speed').addEventListener('input', e => {
+            const v = parseFloat(e.target.value);
+            document.getElementById('jam-player').playbackRate = v;
+            document.getElementById('txt-jam-speed').textContent = `${v.toFixed(1)}x`;
+        });
+
+        const bpmInput = document.getElementById('metronome-bpm'), bpmVal = document.getElementById('metronome-bpm-val'), btnMetro = document.getElementById('btn-toggle-metronome');
+        function playClick() {
             if (!audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.frequency.value = 1000;
-            gain.gain.value = 0.3;
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.05);
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.frequency.value = 1000; g.gain.value = 0.25;
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.04);
         }
-
-        function startMetronome() {
+        function startMetro() {
             isMetronomeRunning = true;
-            const intervalMs = (60 / parseInt(metronomeBpmInput.value)) * 1000;
-            metronomeInterval = setInterval(playClickSound, intervalMs);
+            metronomeInterval = setInterval(playClick, (60 / parseInt(bpmInput.value, 10)) * 1000);
         }
-
-        function stopMetronome() {
-            isMetronomeRunning = false;
-            clearInterval(metronomeInterval);
-        }
-
-        function restartMetronome() {
-            stopMetronome();
-            startMetronome();
-        }
-
-        // Tap Tempo Logic
+        function stopMetro() { isMetronomeRunning = false; clearInterval(metronomeInterval); }
+        bpmInput.addEventListener('input', async e => {
+            bpmVal.textContent = `${e.target.value} BPM`;
+            if (isMetronomeRunning) { stopMetro(); startMetro(); }
+        });
+        btnMetro.addEventListener('click', async () => {
+            await initAudioEngine();
+            if (audioCtx.state === 'suspended') await audioCtx.resume();
+            if (!isMetronomeRunning) { startMetro(); btnMetro.textContent = 'PARAR METRÔNOMO'; btnMetro.className = 'w-full py-2 bg-red-600 hover:bg-red-500 text-white font-bold text-xs font-orbitron rounded'; }
+            else { stopMetro(); btnMetro.textContent = 'INICIAR METRÔNOMO'; btnMetro.className = 'w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs font-orbitron rounded'; }
+        });
         document.getElementById('btn-tap-tempo').addEventListener('click', () => {
             const now = Date.now();
             tapTimes.push(now);
             if (tapTimes.length > 4) tapTimes.shift();
-
             if (tapTimes.length > 1) {
-                const intervals = [];
-                for (let i = 1; i < tapTimes.length; i++) {
-                    intervals.push(tapTimes[i] - tapTimes[i - 1]);
-                }
-                const avgInterval = intervals.reduce((a, b) => a + b) / intervals.length;
-                const bpm = Math.round(60000 / avgInterval);
+                const diffs = tapTimes.slice(1).map((t, i) => t - tapTimes[i]);
+                const bpm = Math.round(60000 / (diffs.reduce((a, b) => a + b, 0) / diffs.length));
                 if (bpm >= 40 && bpm <= 220) {
-                    metronomeBpmInput.value = bpm;
-                    metronomeBpmVal.innerText = `${bpm} BPM`;
-                    if (isMetronomeRunning) restartMetronome();
+                    bpmInput.value = bpm; bpmVal.textContent = `${bpm} BPM`;
+                    if (isMetronomeRunning) { stopMetro(); startMetro(); }
                 }
             }
         });
+
+        loadState();
     </script>
 </body>
 </html>
 
+ 
